@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Métodos de Ordenamiento</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--morado:#7138c8;--oscuro:#24133f;--claro:#eee5ff;--azul:#4776d0}
+body{font-family:Arial,sans-serif;background:#f4f1ff;color:#29213d;line-height:1.7}
+.header{background:linear-gradient(135deg,#32145e,#7846d6);color:white;text-align:center;padding:55px 20px}
+.header h1{font-size:38px;margin-bottom:12px}.header p{font-size:17px}.datos{margin-top:22px;font-size:15px}
+.navbar{background:var(--oscuro);padding:15px;text-align:center;position:sticky;top:0;z-index:100}
+.navbar a{color:white;text-decoration:none;margin:8px 12px;font-weight:bold;display:inline-block}
+.navbar a:hover{color:#cbb1ff}
+.container{width:90%;max-width:1100px;margin:auto}
+.section{padding:45px 0}
+.section-title{color:var(--morado);font-size:28px;margin-bottom:20px;border-bottom:3px solid #b99bea;padding-bottom:10px}
+.section-text{margin-bottom:18px;text-align:justify}
+.card{background:white;padding:25px;margin:22px 0;border-radius:14px;box-shadow:0 4px 15px rgba(45,20,80,.10);border-left:5px solid var(--morado)}
+.card h3{color:var(--morado);margin-bottom:12px;font-size:22px}.card h4{color:var(--azul);margin:15px 0 8px}
+.card ul{margin-left:25px}.card code{background:#eee8fa;padding:3px 6px;border-radius:4px;color:#55249b}
+.tag{display:inline-block;background:var(--claro);color:#5826a1;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:10px}
+.table-container{overflow-x:auto;margin:20px 0}.table{width:100%;border-collapse:collapse;background:white}
+.table th{background:var(--morado);color:white}.table th,.table td{padding:13px;border:1px solid #ddd;text-align:center}
+.example{background:#f0eaff;border-radius:10px;padding:15px;margin-top:12px}.example strong{color:#57259e}
+.button{display:inline-block;background:var(--morado);color:white;padding:11px 20px;border-radius:8px;text-decoration:none;margin-top:15px}
+.button:hover{background:#4d2390}
+.footer{background:var(--oscuro);color:white;text-align:center;padding:25px;margin-top:30px}
+@media(max-width:600px){.header h1{font-size:28px}.navbar a{margin:5px;font-size:13px}.section-title{font-size:23px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="header" id="inicio">
+<h1>Métodos de Ordenamiento</h1><p>Algoritmos internos y externos</p>
+<div class="datos">
+<p><strong>Materia:</strong> Estructura de Datos</p>
+<p><strong>Docente:</strong> Myrna Villegas Gaytán</p>
+<p><strong>Alumno:</strong> Debany Camila Rosas Perea</p>
+</div></header>
+<nav class="navbar">
+<a href="#inicio">Inicio</a><a href="#internos">Internos</a><a href="#externos">Externos</a><a href="#comparacion">Comparación</a><a href="#conclusion">Conclusión</a>
+</nav>
+<main class="container">
+<section class="section">
+<h2 class="section-title">Introducción</h2>
+<p class="section-text">Los métodos de ordenamiento son algoritmos utilizados para organizar datos siguiendo un orden determinado, generalmente de menor a mayor o de mayor a menor.</p>
+<p class="section-text">Estos métodos permiten organizar grandes cantidades de información, facilitar las búsquedas y mejorar el manejo de los datos en los sistemas informáticos.</p>
+</section>
+<section class="section" id="internos">
+<h2 class="section-title">5.1 Algoritmos de ordenamiento internos</h2>
+<p class="section-text">Son métodos que realizan el ordenamiento utilizando principalmente la memoria principal de la computadora. Se emplean cuando los datos pueden almacenarse en memoria RAM.</p>
+<article class="card"><span class="tag">5.1.1 Ordenamiento interno</span><h3>Ordenamiento Burbuja (Bubble Sort)</h3>
+<p>Es un método sencillo que compara elementos consecutivos y los intercambia cuando están en el orden incorrecto.</p>
+<h4>Características</h4><ul><li>Es fácil de entender y programar.</li><li>Compara elementos vecinos.</li><li>Repite el proceso hasta ordenar los datos.</li><li>Es poco eficiente para listas grandes.</li></ul>
+<div class="example"><strong>Ejemplo:</strong><p>Datos iniciales: 5, 2, 8, 1</p><p>Resultado: 1, 2, 5, 8</p></div><h4>Complejidad</h4><p>Promedio: O(n²).</p></article>
+<article class="card"><span class="tag">5.1.2 Ordenamiento interno</span><h3>Quicksort</h3>
+<p>Es un algoritmo que utiliza la técnica divide y vencerás. Selecciona un elemento llamado pivote y divide los datos en grupos menores y mayores.</p>
+<h4>Características</h4><ul><li>Utiliza un elemento pivote.</li><li>Divide los datos en partes más pequeñas.</li><li>Ordena cada grupo de manera recursiva.</li><li>Es eficiente en muchos casos prácticos.</li></ul>
+<div class="example"><strong>Ejemplo:</strong><p>Datos iniciales: 7, 3, 9, 2, 5</p><p>Resultado: 2, 3, 5, 7, 9</p></div><h4>Complejidad</h4><p>Promedio: O(n log n). Peor caso: O(n²).</p></article>
+<article class="card"><span class="tag">5.1.3 Ordenamiento interno</span><h3>ShellSort</h3>
+<p>Es una mejora del método de inserción. Compara elementos que se encuentran separados por una distancia o intervalo, la cual se reduce progresivamente hasta llegar a uno.</p>
+<h4>Características</h4><ul><li>Utiliza intervalos o saltos.</li><li>Reduce los movimientos innecesarios.</li><li>Trabaja dentro de la memoria principal.</li><li>Su rendimiento depende de los intervalos utilizados.</li></ul>
+<div class="example"><strong>Ejemplo:</strong><p>Datos iniciales: 9, 4, 7, 2, 6</p><p>Resultado: 2, 4, 6, 7, 9</p></div><h4>Complejidad</h4><p>Depende de la secuencia de intervalos utilizada.</p></article>
+<article class="card"><span class="tag">5.1.4 Ordenamiento interno</span><h3>Radix Sort</h3>
+<p>Es un algoritmo que ordena números tomando en cuenta sus dígitos. Comienza por las unidades, después las decenas y continúa con las siguientes posiciones.</p>
+<h4>Características</h4><ul><li>Ordena los datos por dígitos.</li><li>No utiliza comparaciones directas entre todos los elementos.</li><li>Puede ser eficiente para números enteros.</li><li>Necesita espacio auxiliar.</li></ul>
+<div class="example"><strong>Ejemplo:</strong><p>Datos iniciales: 170, 45, 75, 90, 802</p><p>Resultado: 45, 75, 90, 170, 802</p></div><h4>Complejidad</h4><p>O(d(n + b)), donde d es el número de dígitos y b la base.</p></article>
+</section>
+<section class="section" id="externos">
+<h2 class="section-title">5.2 Algoritmos de ordenamiento externos</h2>
+<p class="section-text">Son métodos utilizados cuando la cantidad de información es demasiado grande para almacenarse completamente en la memoria principal. Por eso utilizan dispositivos de almacenamiento externo, como discos.</p>
+<article class="card"><span class="tag">5.2.1 Ordenamiento externo</span><h3>Intercalación</h3>
+<p>Consiste en combinar dos o más conjuntos de datos que ya están ordenados para formar un solo conjunto también ordenado.</p>
+<h4>Características</h4><ul><li>Combina archivos o listas ordenadas.</li><li>Compara los elementos de cada conjunto.</li><li>Genera un nuevo conjunto ordenado.</li><li>Se utiliza para manejar grandes cantidades de datos.</li></ul>
+<div class="example"><strong>Ejemplo:</strong><p>Lista A: 1, 4, 7</p><p>Lista B: 2, 3, 8</p><p>Resultado: 1, 2, 3, 4, 7, 8</p></div></article>
+<article class="card"><span class="tag">5.2.2 Ordenamiento externo</span><h3>Mezcla Directa</h3>
+<p>Es un método que divide un archivo en partes de tamaño determinado, las ordena y después las combina hasta obtener un archivo completo ordenado.</p>
+<h4>Características</h4><ul><li>Divide los datos en bloques.</li><li>Ordena cada bloque.</li><li>Combina los bloques ordenados.</li><li>Repite el proceso hasta terminar.</li></ul>
+<div class="example"><strong>Ejemplo:</strong><p>Datos iniciales: 8, 3, 6, 1, 5, 2</p><p>Se dividen en grupos, se ordenan y se mezclan.</p><p>Resultado: 1, 2, 3, 5, 6, 8</p></div></article>
+<article class="card"><span class="tag">5.2.3 Ordenamiento externo</span><h3>Mezcla Natural</h3>
+<p>Es un método que identifica secuencias que ya están ordenadas dentro del archivo y las combina para formar secuencias cada vez más grandes.</p>
+<h4>Características</h4><ul><li>Aprovecha las partes que ya están ordenadas.</li><li>Identifica secuencias naturales.</li><li>Combina las secuencias existentes.</li><li>Puede reducir el trabajo cuando los datos ya tienen cierto orden.</li></ul>
+<div class="example"><strong>Ejemplo:</strong><p>Datos iniciales: 1, 4, 7, 2, 3, 8</p><p>Secuencias: 1, 4, 7 y 2, 3, 8</p><p>Resultado: 1, 2, 3, 4, 7, 8</p></div></article>
+</section>
+<section class="section" id="comparacion">
+<h2 class="section-title">Comparación de los métodos</h2>
+<p class="section-text">Los algoritmos internos trabajan principalmente con la memoria RAM, mientras que los externos utilizan almacenamiento adicional para procesar grandes archivos.</p>
+<div class="table-container"><table class="table">
+<tr><th>Método</th><th>Tipo</th><th>Característica principal</th></tr>
+<tr><td>Burbuja</td><td>Interno</td><td>Compara elementos vecinos.</td></tr>
+<tr><td>Quicksort</td><td>Interno</td><td>Utiliza un pivote.</td></tr>
+<tr><td>ShellSort</td><td>Interno</td><td>Utiliza intervalos.</td></tr>
+<tr><td>Radix</td><td>Interno</td><td>Ordena por dígitos.</td></tr>
+<tr><td>Intercalación</td><td>Externo</td><td>Combina conjuntos ordenados.</td></tr>
+<tr><td>Mezcla Directa</td><td>Externo</td><td>Divide y combina bloques.</td></tr>
+<tr><td>Mezcla Natural</td><td>Externo</td><td>Aprovecha secuencias ordenadas.</td></tr>
+</table></div></section>
+<section class="section" id="conclusion">
+<h2 class="section-title">Conclusión</h2>
+<p class="section-text">Los métodos de ordenamiento son importantes en la programación porque permiten organizar información de manera eficiente. Cada algoritmo tiene características diferentes y se utiliza dependiendo de la cantidad de datos y los recursos disponibles.</p>
+<p class="section-text">Conocer estos métodos ayuda a comprender cómo funcionan los programas y cómo mejorar el manejo de información dentro de los sistemas informáticos.</p>
+<a href="#inicio" class="button">Volver al inicio ↑</a>
+</section>
+</main>
+<footer class="footer"><p>Docente: Myrna Villegas Gaytán</p><p>© 2026</p></footer>
+</body>
+</html>
