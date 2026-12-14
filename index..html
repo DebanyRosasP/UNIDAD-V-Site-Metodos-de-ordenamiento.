@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Métodos de Ordenamiento</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#f4f1ff;color:#292344;line-height:1.7}
+header{background:linear-gradient(135deg,#30105f,#6550c9);color:white;text-align:center;padding:65px 20px}
+header h1{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+nav{background:#251047;padding:12px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:white;text-decoration:none;margin:8px 12px;font-weight:bold;display:inline-block}
+nav a:hover{color:#cbbaff}
+.container{max-width:1100px;margin:auto;padding:30px 20px}
+section{margin-bottom:35px;scroll-margin-top:80px}
+h2{color:#5936a5;margin-bottom:18px;border-bottom:3px solid #a58bea;padding-bottom:8px}
+h3{color:#50318e;margin-bottom:10px}
+.card{background:white;padding:25px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 15px rgba(60,30,100,.10);border-left:5px solid #8060d5}
+.tag{display:inline-block;background:#e5dcff;color:#5936a5;padding:4px 12px;border-radius:20px;margin-bottom:10px;font-size:13px;font-weight:bold}
+.example{background:#eee9ff;padding:13px;border-radius:8px;margin-top:12px;color:#39236b}
+footer{background:#251047;color:white;text-align:center;padding:25px;margin-top:30px}
+@media(max-width:600px){header{padding:45px 15px}nav a{margin:5px;font-size:14px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Métodos de Ordenamiento</h1>
+<p>Unidad 5 | Algoritmos de ordenamiento</p>
+<br>
+<p><strong>Alumna:</strong> Debany Camila Rosas Perea</p>
+</header>
+<nav>
+<a href="#inicio">Inicio</a><a href="#internos">Internos</a><a href="#externos">Externos</a><a href="#conclusion">Conclusión</a>
+</nav>
+<main class="container">
+<section id="inicio">
+<h2>Introducción</h2>
+<div class="card">
+<p>Los métodos de ordenamiento son algoritmos que permiten organizar datos de una manera determinada, por ejemplo, de menor a mayor o alfabéticamente. Son importantes porque facilitan la búsqueda, clasificación y manejo de grandes cantidades de información.</p>
+<p>Se clasifican principalmente en algoritmos de ordenamiento internos y externos, dependiendo de dónde se procesan los datos.</p>
+</div>
+</section>
+<section id="internos">
+<h2>5.1 Algoritmos de ordenamiento internos</h2>
+<div class="card"><p>Son métodos que ordenan los datos utilizando principalmente la memoria principal de la computadora (RAM). Se utilizan cuando los datos pueden almacenarse en esa memoria.</p></div>
+<div class="card"><span class="tag">5.1.1</span><h3>Ordenamiento Burbuja (Bubble Sort)</h3><p>Compara elementos vecinos y los intercambia cuando están en el orden incorrecto. Repite el proceso hasta que todos los datos quedan ordenados.</p><div class="example"><strong>Ejemplo:</strong><br>Datos: 5, 3, 8, 1<br>Resultado: 1, 3, 5, 8</div></div>
+<div class="card"><span class="tag">5.1.2</span><h3>Quicksort</h3><p>Selecciona un elemento llamado pivote. Después divide los datos en grupos menores y mayores que el pivote, ordenando cada grupo por separado.</p><div class="example"><strong>Ejemplo:</strong><br>Datos: 9, 4, 7, 2, 5<br>Resultado: 2, 4, 5, 7, 9</div></div>
+<div class="card"><span class="tag">5.1.3</span><h3>ShellSort</h3><p>Es una mejora del ordenamiento por inserción. Compara elementos separados por ciertos intervalos. Estos intervalos se reducen hasta ordenar todos los datos.</p><div class="example"><strong>Ejemplo:</strong><br>Datos: 8, 3, 6, 1, 9<br>Resultado: 1, 3, 6, 8, 9</div></div>
+<div class="card"><span class="tag">5.1.4</span><h3>Radix Sort</h3><p>Ordena números tomando en cuenta sus dígitos, comenzando normalmente por las unidades, después las decenas y así sucesivamente.</p><div class="example"><strong>Ejemplo:</strong><br>Datos: 170, 45, 75, 90, 802<br>Resultado: 45, 75, 90, 170, 802</div></div>
+</section>
+<section id="externos">
+<h2>5.2 Algoritmos de ordenamiento externos</h2>
+<div class="card"><p>Se utilizan cuando la cantidad de información es demasiado grande para almacenarse completamente en la memoria principal. Por eso trabajan con archivos almacenados en dispositivos como discos duros o unidades SSD.</p></div>
+<div class="card"><span class="tag">5.2.1</span><h3>Intercalación</h3><p>Consiste en combinar dos o más secuencias que ya están ordenadas, comparando sus elementos y formando una nueva secuencia ordenada.</p><div class="example"><strong>Ejemplo:</strong><br>Archivo A: 1, 4, 7<br>Archivo B: 2, 3, 8<br>Resultado: 1, 2, 3, 4, 7, 8</div></div>
+<div class="card"><span class="tag">5.2.2</span><h3>Mezcla Directa</h3><p>Divide los datos en bloques o partes, los organiza y después los combina en archivos cada vez más grandes hasta conseguir un solo archivo ordenado.</p><div class="example"><strong>Ejemplo:</strong><br>Datos: 8, 3, 6, 1<br>Primera mezcla: 3, 8 y 1, 6<br>Resultado: 1, 3, 6, 8</div></div>
+<div class="card"><span class="tag">5.2.3</span><h3>Mezcla Natural</h3><p>Identifica las secuencias que ya se encuentran ordenadas dentro de un archivo. Después las combina hasta obtener una secuencia completamente ordenada.</p><div class="example"><strong>Ejemplo:</strong><br>Datos: 2, 4, 7, 1, 3, 8<br>Secuencias: 2, 4, 7 y 1, 3, 8<br>Resultado: 1, 2, 3, 4, 7, 8</div></div>
+</section>
+<section id="conclusion">
+<h2>Conclusión</h2>
+<div class="card"><p>Los métodos de ordenamiento son herramientas importantes en la programación porque permiten organizar información de manera eficiente. Aprendí que existen diferentes algoritmos y que cada uno tiene una forma particular de trabajar. Los métodos internos utilizan la memoria principal, mientras que los externos permiten ordenar grandes cantidades de datos almacenados en archivos.</p></div>
+</section>
+</main>
+<footer><p>Unidad 5 - Métodos de Ordenamiento</p><p>Elaborado por: Debany Camila Rosas Perea</p></footer>
+</body>
+</html>
